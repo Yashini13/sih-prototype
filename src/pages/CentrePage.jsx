@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-
+import Navbar from "../components/Navbar";
 // Dummy data
 const DUMMY_APPS = [
   {
@@ -84,6 +84,8 @@ function formatDate(s) {
 
 export default function MinistryDashboard() {
   return (
+    <>
+    <Navbar/>
     <main className="p-6 space-y-6">
       <section className="flex items-center justify-between">
         <div>
@@ -97,6 +99,7 @@ export default function MinistryDashboard() {
       <StatsRow />
       <ControlsAndTable />
     </main>
+    </>
   );
 }
 
@@ -112,7 +115,7 @@ function StatsRow() {
   const statCard = (title, value, desc, borderColor) => (
     <div className={`p-4 border-l-4 ${borderColor} bg-white rounded shadow`}>
       <div className="text-sm text-gray-500">{title}</div>
-      <div className="text-2xl font-semibold mt-1">{value}</div>
+      <div className="text-5xl font-semibold mt-1">{value}</div>
       <div className="text-xs text-gray-400 mt-1">{desc}</div>
     </div>
   );
@@ -183,7 +186,7 @@ function ControlsAndTable() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap gap-4 p-4 border rounded bg-white shadow">
+      <div className="flex flex-wrap gap-4 p-4 border rounded bg-white shadow bg-amber-300">
         <div>
           <label className="block text-sm text-gray-600 mb-1">Search</label>
           <input
@@ -238,7 +241,7 @@ function ControlsAndTable() {
 
       <div className="overflow-x-auto border rounded bg-white shadow">
         <table className="w-full table-auto border-collapse">
-          <thead className="bg-gray-100">
+          <thead className="bg-amber-400">
             <tr>
               <th className="border px-3 py-2 text-left">ID</th>
               <th className="border px-3 py-2 text-left">Applicant</th>

@@ -36,43 +36,43 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Header Section */}
-      <header className="bg-blue-400 text-white py-8 px-6 shadow-lg">
+      <header className="bg-blue-600 text-white py-8 px-6 shadow-lg ">
+        <img className="" src=""/>
         <h1 className="text-3xl font-bold">
-          DBT System Dashboard for PCR & PoA Acts
+          Astitva Nyay Portal
         </h1>
-        <p className="text-blue-100 mt-2">
-          AI-powered monitoring & grievance redressal portal
+        <p className="text-gray-100 mt-2 font-bold text-xl">
+         अनुसूचित जाति/अनुसूचित जनजाति के उम्मीदवारों के लिए शिकायत एवं निवारण पोर्टल
+        </p>
+        <p className="text-white mt-3 ">
+          Unified DBT Seva portal helping SC/ST Beneficiaries Access Support Easily and with Transperency supporting right to Dignified Lives".
         </p>
       </header>
 
       {/* Description + CTA Section */}
-      <section className="bg-white shadow rounded-sm mx-6 p-8 text-center">
-        <h2 className="text-2xl font-bold mb-4">
-          Access Schemes Under PCR Act, PoA Act & Inter-caste Marriage
-          Incentives
+      <section className="bg-white shadow rounded-sm  p-8 text-center">
+        <div className="border-b mb-2">
+          <h2 className="text-2xl font-bold mb-4">
+          Access Schemes Under The Protection of Civil Rights (PCR) Act 1955/ Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989
         </h2>
-        <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-          This unified DBT portal allows Beneficiaries, State, and Centre
-          authorities to monitor, manage, and disburse scheme-related funds
-          effectively with AI-driven compliance and grievance redressal.
-        </p>
 
+        </div>
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             to="/beneficiary-login"
-            className="px-6 py-3 bg-blue-600 text-white rounded-sm shadow hover:bg-blue-700"
+            className="px-8 py-3 bg-blue-600 text-white hover:bg-blue-700"
           >
             Apply as Beneficiary
           </Link>
           <Link
             to="/centre"
-            className="px-6 py-3 bg-purple-600 text-white rounded-sm shadow hover:bg-purple-700"
+            className="px-6 py-3 bg-purple-600 text-white hover:bg-purple-700"
           >
             Login as Funds Distributary Department
           </Link>
           <Link
             to="/state"
-            className="px-6 py-3 bg-green-600 text-white rounded-sm shadow hover:bg-green-700"
+            className="px-6 py-3 bg-green-600 text-white hover:bg-green-700"
           >
             Login as State Ministry
           </Link>
@@ -108,38 +108,41 @@ export default function LandingPage() {
 
       {/* --- New Three-Column Section --- */}
       <div className="flex w-full mb-12 gap-6 ">
-        {/* Left Column (Quick Links) */}
-        <div className="w-1/4 rounded-sm ml-3 shadow p-6 flex flex-col gap-4 bg-blue-400">
-          <h3 className="text-xl font-semibold mb-2">Quick Links</h3>
+        {/* Left Column (Quick Links - Gov Style English Only) */}
+<div className="w-1/4 ml-3 rounded-sm border border-gray-300 bg-blue-400 shadow-sm p-5 flex flex-col gap-3">
+  <h3 className="text-xl font-bold text-white border-sm border-gray-300 pb-2">
+    Quick Links
+  </h3>
 
-          <Link
-            to="/guidelines"
-            className="border  bg-white border-yellow-500  px-4 py-2 text-blue-700 font-medium hover:bg-yellow-500 hover:text-white transition"
-          >
-            📘 Guidelines for Applicants
-          </Link>
+  <Link
+    to="/guidelines"
+    className="px-3 py-2 text-sm font-medium bg-white text-blue-900 border border-gray-300 rounded-sm hover:bg-yellow-400 transition"
+  >
+    Guidelines for Applicants
+  </Link>
 
-          <Link
-            to="/grievance"
-            className="border  bg-white border-yellow-500  px-4 py-2 text-blue-700 font-medium hover:bg-yellow-500 hover:text-white transition"
-          >
-            📝 Report a Grievance
-          </Link>
+  <Link
+    to="/grievance"
+    className="px-3 py-2 text-sm font-medium  bg-white text-blue-900 border border-gray-300 rounded-sm hover:bg-yellow-400 transition"
+  >
+    Report a Grievance
+  </Link>
 
-          <Link
-            to="/schemes"
-            className="border  bg-white border-yellow-500  px-4 py-2 text-blue-700 font-medium hover:bg-yellow-500 hover:text-white transition"
-          >
-            🏛️ Schemes under (MOJSE) Government Schemes
-          </Link>
+  <Link
+    to="/schemes"
+    className="px-3 py-2 text-sm font-medium  bg-white  text-blue-900 border border-gray-300 rounded-sm hover:bg-yellow-400 transition"
+  >
+    Government Schemes (MOJSE)
+  </Link>
 
-          <Link
-            to="/faq"
-            className="border  bg-white border-yellow-500 rounded-sm px-4 py-2 text-blue-700 font-medium hover:bg-yellow-500 hover:text-white transition"
-          >
-            ❓ FAQ
-          </Link>
-        </div>
+  <Link
+    to="/faq"
+    className="px-3 py-2 text-sm font-medium  bg-white text-blue-900 border border-gray-300 rounded-sm hover:bg-yellow-400 transition"
+  >
+    Frequently Asked Questions (FAQ)
+  </Link>
+</div>
+
 
         {/* Middle Column (India Map Placeholder) */}
         <div className="w-2/4 bg-white rounded-sm shadow p-6 flex items-center justify-center">
@@ -151,56 +154,63 @@ export default function LandingPage() {
         </div>
 
         {/* Right Column (Charts stacked) */}
-        <div className="w-1/4 bg-white rounded-sm shadow p-6 flex flex-col gap-6 mr-3">
-          {/* Pie Chart */}
-          <div className="h-40 mt-1 p-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <RePieChart>
-                <Pie
-                  data={pieData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={60}
-                  label
-                >
-                  {pieData.map((entry, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={COLORS[index % COLORS.length]}
-                    />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </RePieChart>
-            </ResponsiveContainer>
-          </div>
+        {/* Right Column (Charts - Clean Gov Style) */}
+<div className="w-1/4 bg-white border border-gray-300 rounded-sm p-4 flex flex-col gap-4 mr-3">
+  {/* Pie Chart */}
+  <div className="h-40">
+    <ResponsiveContainer width="100%" height="100%">
+      <RePieChart>
+        <Pie
+          data={pieData}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          outerRadius={55}
+          label
+        >
+          {pieData.map((entry, index) => (
+            <Cell
+              key={`cell-${index}`}
+              fill={COLORS[index % COLORS.length]}
+            />
+          ))}
+        </Pie>
+        <Tooltip />
+      </RePieChart>
+    </ResponsiveContainer>
+  </div>
 
-          {/* Line Chart */}
-          <div className="h-40 mr-3">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Line
-                  type="monotone"
-                  dataKey="applied"
-                  stroke="#8884d8"
-                  strokeWidth={2}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="resolved"
-                  stroke="#82ca9d"
-                  strokeWidth={2}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+  {/* Line Chart */}
+  <div className="h-40">
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart data={data}>
+        <CartesianGrid strokeDasharray="2 2" stroke="#e0e0e0" />
+        <XAxis dataKey="name" fontSize={12} />
+        <YAxis fontSize={12} />
+        <Tooltip />
+        <Line
+          type="monotone"
+          dataKey="applied"
+          stroke="#1d4ed8" // gov-style blue
+          strokeWidth={2}
+          dot={false}
+        />
+        <Line
+          type="monotone"
+          dataKey="resolved"
+          stroke="#16a34a" // gov-style green
+          strokeWidth={2}
+          dot={false}
+        />
+      </LineChart>
+    </ResponsiveContainer>
+  </div>
+</div>
+
+
+
+
       </div>
 
       {/* Compliance & Footer */}

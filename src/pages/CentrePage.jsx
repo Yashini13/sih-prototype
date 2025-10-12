@@ -89,7 +89,7 @@ export default function MinistryDashboard() {
     <main className="p-6 space-y-6">
       <section className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Fund Distribution Ministry Dashboard</h1>
+          <h1 className="text-2xl font-semibold">Social Welfare Department Dashboard</h1>
           <p className="mt-1 text-sm text-gray-500">
             Review applications, open verified documents, flag discrepancies, and manage approvals.
           </p>
@@ -186,7 +186,7 @@ function ControlsAndTable() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap gap-4 p-4 border rounded bg-white shadow bg-amber-300">
+      <div className="flex flex-wrap gap-4 p-4 border rounded bg-white shadow">
         <div>
           <label className="block text-sm text-gray-600 mb-1">Search</label>
           <input

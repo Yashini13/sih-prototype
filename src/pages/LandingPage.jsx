@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import IndiaMap from '../assets/image-2.png';
+import IndiaMap from '../assets/map.jpg';
 import {
   LineChart,
   Line,
@@ -17,15 +17,15 @@ import {
 import { Banknote, Users, Clock, PieChart, ShieldCheck } from "lucide-react";
 
 const data = [
-  { name: "Jan", applied: 40, resolved: 20 },
-  { name: "Feb", applied: 60, resolved: 35 },
-  { name: "Mar", applied: 80, resolved: 50 },
-  { name: "Apr", applied: 70, resolved: 55 },
+  { name: "Jan", Under_Scrutiny: 40, Application_Resolved: 20 },
+  { name: "Feb", Under_Scrutiny: 60, Application_Resolved: 35 },
+  { name: "Mar", Under_Scrutiny: 80, Application_Resolved: 50 },
+  { name: "Apr", Under_Scrutiny: 70, Application_Resolved: 55 },
 ];
 
 const pieData = [
-  { name: "Applied", value: 120 },
-  { name: "Resolved", value: 80 },
+  { name: "Under_Scrutiny", value: 120 },
+  { name: "Application_Resolved", value: 80 },
 ];
 
 const COLORS = ["#0088FE", "#00C49F"];
@@ -57,7 +57,7 @@ export default function LandingPage() {
         </h2>
 
         </div>
-        <div className="flex flex-wrap justify-center gap-4">
+        {/* <div className="flex flex-wrap justify-center gap-4">
           <Link
             to="/beneficiary-login"
             className="px-8 py-3 bg-blue-600 text-white hover:bg-blue-700"
@@ -75,6 +75,26 @@ export default function LandingPage() {
             className="px-6 py-3 bg-green-600 text-white hover:bg-green-700"
           >
             Login as State Ministry
+          </Link>
+        </div> */}
+        <div className="flex flex-wrap justify-center gap-4 mt-2">
+          <Link
+            to="/beneficiary-login"
+            className="px-8 py-4 bg-yellow-600 text-white font-bold text-xl hover:bg-amber-700 "
+          >
+            Apply as Beneficiary
+          </Link>
+          <Link
+            to="/centre"
+            className="px-6 py-4 bg-green-600 text-white font-bold text-xl hover:bg-amber-700 "
+          >
+            Login as Social Welfare Department
+          </Link>
+          <Link
+            to="/state"
+            className="px-6 py-4 bg-purple-600 text-white font-bold text-xl hover:bg-purple-700"
+          >
+            Login as District Level Officer
           </Link>
         </div>
       </section>
@@ -157,7 +177,7 @@ export default function LandingPage() {
         {/* Right Column (Charts - Clean Gov Style) */}
 <div className="w-1/4 bg-white border border-gray-300 rounded-sm p-4 flex flex-col gap-4 mr-3">
   {/* Pie Chart */}
-  <div className="h-40">
+  <div className="h-60">
     <ResponsiveContainer width="100%" height="100%">
       <RePieChart>
         <Pie
@@ -191,14 +211,14 @@ export default function LandingPage() {
         <Tooltip />
         <Line
           type="monotone"
-          dataKey="applied"
+          dataKey="Under_Scrutiny"
           stroke="#1d4ed8" // gov-style blue
           strokeWidth={2}
           dot={false}
         />
         <Line
           type="monotone"
-          dataKey="resolved"
+          dataKey="Application_Resolved"
           stroke="#16a34a" // gov-style green
           strokeWidth={2}
           dot={false}

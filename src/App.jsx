@@ -8,32 +8,35 @@ import CentrePage from "./pages/CentrePage";
 import DashboardPage from "./pages/Dashboard";
 import StatusPage from "./pages/Dashboard";
 import GrievancesPage from "./pages/Griverence";
-import ProfilePage from "./pages/ProfilePhoto";
+import ProfilePage from "./pages/myProfile";
 import ApplicationForm from "./pages/ApplicationForm";
 import ApplicationStatus from "./pages/ApplicationStatus";
 import AdvancedStatusPage from "./pages/AdvancedStatus";
-//import MyProfile from "./pages/myProfile";
+import Chatbot from "./pages/Chatbot"; // ✅ import your chatbot component
+import Apply from "./pages/Apply";
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/beneficiary" element={<BeneficiaryPage />}>
+    <>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/beneficiary" element={<BeneficiaryPage />}>
           <Route index element={<DashboardPage />} />
           <Route path="status" element={<StatusPage />} />
           <Route path="grievances" element={<GrievancesPage />} />
           <Route path="profile" element={<ProfilePage />} />
-          <Route path="application" element={<ApplicationForm />} />
-          <Route path="applicationstatus" element={<ApplicationStatus />}>
-          </Route>
-          
-          {/* <Route path="profile" element={<MyProfile/>} /> */}
+          <Route path="apply" element={<Apply />}/>
+            <Route path="application" element={<ApplicationForm />} />
+          <Route path="applicationstatus" element={<ApplicationStatus />} />
         </Route>
-      <Route path="/beneficiary-login" element={<BeneficiaryLogin />} />
-      <Route path="/state" element={<StatePage />} />
-      <Route path="/centre" element={<CentrePage />} />
-      <Route path="advanced-status" element={<AdvancedStatusPage />} />
+        <Route path="/beneficiary-login" element={<BeneficiaryLogin />} />
+        <Route path="/state" element={<StatePage />} />
+        <Route path="/centre" element={<CentrePage />} />
+        <Route path="/advanced-status" element={<AdvancedStatusPage />} />
+      </Routes>
 
-    </Routes>
+      {/* ✅ Chatbot is outside Routes → visible on every page */}
+      <Chatbot />
+    </>
   );
 }

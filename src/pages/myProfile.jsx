@@ -1,106 +1,108 @@
 import React, { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Camera, Mail, Phone, MapPin } from "lucide-react";
+import { User, Phone, IdCard, CheckCircle, Edit3, Save } from "lucide-react";
 
-export default function MyProfile() {
+const ProfilePage = () => {
   const [profile, setProfile] = useState({
-    name: "Yashini Pardeshi",
-    role: "Jr. Software Developer",
-    email: "yashini@example.com",
-    phone: "+91 98765 43210",
-    location: "Pune, India",
-    avatar: "",
+    name: "Ramesh Kumar",
+    aadhaar: "XXXX-XXXX-1234",
+    phone: "+91 9XXXXXXXX0",
+    skills: ["Data Entry", "Customer Support", "Scheme Application"],
   });
 
-  const handleChange = (e) => {
-    setProfile({ ...profile, [e.target.name]: e.target.value });
-  };
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedName, setEditedName] = useState(profile.name);
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setProfile({ ...profile, avatar: url });
-    }
+  const handleSave = () => {
+    setProfile((prev) => ({ ...prev, name: editedName }));
+    setIsEditing(false);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6 flex justify-center">
-      <Card className="w-full max-w-3xl shadow-xl rounded-2xl border border-slate-200 bg-white">
-        <CardContent className="p-8">
-          {/* Profile Header */}
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative">
-              <Avatar className="w-28 h-28 border-4 border-white shadow-md">
-                <AvatarImage src={profile.avatar} alt={profile.name} />
-                <AvatarFallback className="text-xl font-semibold">
-                  {profile.name.charAt(0)}
-                </AvatarFallback>
-              </Avatar>
-              <label className="absolute bottom-2 right-2 bg-blue-600 p-2 rounded-full text-white cursor-pointer hover:bg-blue-700">
-                <Camera className="w-4 h-4" />
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleFileChange}
-                />
-              </label>
-            </div>
-            <h1 className="text-2xl font-bold text-slate-800">
-              {profile.name}
-            </h1>
-            <p className="text-slate-500">{profile.role}</p>
-          </div>
+    <div className="min-h-screen bg-gray-50 p-6 flex w-full">
+      <div className="bg-white shadow-lg rounded-2xl p-8 w-full border border-gray-200">
+        <h1 className="text-2xl font-bold text-blue-900 mb-6 ">
+          My Profile
+        </h1>
 
-          {/* Profile Info */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="text-sm font-medium text-slate-600 flex items-center gap-2">
-                <Mail className="w-4 h-4" /> Email
-              </label>
-              <Input
-                name="email"
-                value={profile.email}
-                onChange={handleChange}
-                className="mt-2"
+        {/* Name Section */}
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-3">
+            <User className="text-blue-700 w-5 h-5" />
+            {isEditing ? (
+              <input
+                type="text"
+                value={editedName}
+                onChange={(e) => setEditedName(e.target.value)}
+                className="border-b border-blue-500 focus:outline-none text-gray-800 text-lg"
               />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-slate-600 flex items-center gap-2">
-                <Phone className="w-4 h-4" /> Phone
-              </label>
-              <Input
-                name="phone"
-                value={profile.phone}
-                onChange={handleChange}
-                className="mt-2"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-slate-600 flex items-center gap-2">
-                <MapPin className="w-4 h-4" /> Location
-              </label>
-              <Input
-                name="location"
-                value={profile.location}
-                onChange={handleChange}
-                className="mt-2"
-              />
-            </div>
+            ) : (
+              <span className="text-gray-800 text-lg font-medium">
+                {profile.name}
+              </span>
+            )}
           </div>
+          {isEditing ? (
+            <button
+              onClick={handleSave}
+              className="flex items-center gap-1 text-green-600 hover:text-green-700 transition"
+            >
+              <Save className="w-4 h-4" /> Save
+            </button>
+          ) : (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="flex items-center gap-1 text-blue-600 hover:text-blue-700 transition"
+            >
+              <Edit3 className="w-4 h-4" /> Edit
+            </button>
+          )}
+        </div>
 
-          {/* Save Button */}
-          <div className="mt-8 flex justify-end">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 py-2">
-              Save Changes
-            </Button>
+        {/* Aadhaar Section */}
+        <div className="flex items-center gap-3 mb-5">
+          <IdCard className="text-blue-700 w-5 h-5" />
+          <div>
+            <p className="text-sm text-gray-600">Aadhaar Number</p>
+            <p className="text-gray-800 font-medium">{profile.aadhaar}</p>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        {/* Phone Section */}
+        <div className="flex items-center gap-3 mb-5">
+          <Phone className="text-blue-700 w-5 h-5" />
+          <div>
+            <p className="text-sm text-gray-600">Phone Number</p>
+            <p className="text-gray-800 font-medium">{profile.phone}</p>
+          </div>
+        </div>
+
+        {/* Skills Section */}
+        {/* <div className="mb-5">
+          <div className="flex items-center gap-2 mb-2">
+            <CheckCircle className="text-blue-700 w-5 h-5" />
+            <p className="text-gray-800 font-semibold">Applied Skills</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {profile.skills.map((skill, index) => (
+              <span
+                key={index}
+                className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div> */}
+
+        {/* Action Buttons */}
+        <div className="mt-8 flex ">
+          <button className="bg-blue-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-blue-700 transition">
+            Update Profile
+          </button>
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default ProfilePage;

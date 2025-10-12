@@ -96,7 +96,7 @@ export default function ApplicationStatus() {
                 {/* Content */}
                 <div className="ml-6 flex-1 rounded-s">
                   {/* Yellow Header */}
-                  <div className="bg-yellow-300 text-black font-semibold rounded-s px-4 py-2 text-sm uppercase border border-black">
+                  <div className="bg-blue-800 text-white font-semibold rounded-s px-4 py-2 text-sm uppercase border border-black">
                     {stage.name}
                   </div>
 
@@ -125,7 +125,7 @@ export default function ApplicationStatus() {
         <div className="mt-6 text-center">
           <Link
             to="/advanced-status"
-            className="px-6 py-3 bg-yellow-400 text-black font-semibold border border-black hover:bg-yellow-500"
+            className="px-6 py-3 bg-blue-800 text-white font-semibold border border-black hover:bg-yellow-500"
           >
             Check Advanced Status
           </Link>

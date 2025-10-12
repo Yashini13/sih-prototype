@@ -107,7 +107,7 @@ export default function StateWelfareDashboard() {
       {/* Header */}
       <header className="flex flex-col md:flex-row md:justify-between md:items-center border-b-2">
         <div>
-          <h1 className="text-2xl font-semibold">State Welfare Dashboard</h1>
+          <h1 className="text-2xl font-semibold">District-Level Officer Dashboard</h1>
           <p className="mt-1 text-gray-600">
             Manage flagged applications, contact applicants, and track resolutions.
           </p>
